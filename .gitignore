@@ -1,0 +1,5 @@
+# Personal tools and drafts stay outside GitHub Pages.
+/_local/
+/editor.html
+.DS_Store
+Thumbs.db
