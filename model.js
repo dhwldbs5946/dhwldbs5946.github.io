@@ -3,49 +3,76 @@
 (() => {
   'use strict';
   const catalog = {
-    window:  ['창문', 5, 1, 'wall', 64],
-    board:   ['게시판', 3, 1, 'wall', 37],
-    clock:   ['괘종시계', 1, 1, 'wall', 27],
-    lamp:    ['벽등', 1, 1, 'wall', 21],
-    door:    ['연구실 문', 2, 1, 'wall', 65],
-    shelf:   ['책장', 3, 1, 'solid', 67],
-    desk:    ['스탠드 책상', 4, 2, 'solid', 52],
-    computer:['컴퓨터 책상', 4, 2, 'solid', 51],
-    chair:   ['나무 의자', 1, 1, 'solid', 27],
-    plant:   ['화분', 1, 1, 'solid', 40],
-    sofa:    ['소파', 4, 1, 'solid', 32],
-    cabinet: ['서랍장', 2, 1, 'solid', 38],
-    stack:   ['책 더미', 1, 1, 'solid', 14],
-    tea:     ['찻상', 2, 1, 'solid', 24],
-    light:   ['장스탠드', 1, 1, 'solid', 53],
-    box:     ['서류 상자', 2, 1, 'solid', 24],
-    rug:     ['러그', 9, 5, 'mat', 80],
-    runner:  ['작은 러그', 4, 2, 'mat', 32]
+    window:  ['Window', 5, 1, 'wall', 64],
+    board:   ['Notice board', 3, 1, 'wall', 37],
+    clock:   ['Clock', 1, 1, 'wall', 27],
+    lamp:    ['Wall lamp', 1, 1, 'wall', 21],
+    door:    ['Door', 2, 1, 'wall', 65],
+    shelf:   ['Bookshelf', 3, 1, 'solid', 67],
+    desk:    ['Desk', 4, 2, 'solid', 52],
+    computer:['Computer desk', 4, 2, 'solid', 51],
+    chair:   ['Chair', 1, 1, 'solid', 27],
+    plant:   ['Plant', 1, 1, 'solid', 40],
+    sofa:    ['Sofa', 4, 1, 'solid', 32],
+    cabinet: ['Cabinet', 2, 1, 'solid', 38],
+    stack:   ['Books', 1, 1, 'solid', 14],
+    tea:     ['Tea table', 2, 1, 'solid', 24],
+    light:   ['Floor lamp', 1, 1, 'solid', 53],
+    box:     ['File box', 2, 1, 'solid', 24],
+    rug:     ['Rug', 9, 5, 'mat', 80],
+    runner:  ['Small rug', 4, 2, 'mat', 32]
   };
-  const tiles = { W: '벽', F: '마룻바닥', T: '석재 바닥', R: '카펫', X: '여백' };
+  const tiles = { W: 'Wall', F: 'Wood', T: 'Stone', R: 'Carpet', X: 'Empty' };
   const fonts = {
-    classic: '"Baskerville", "Baskerville Old Face", "Times New Roman", "NanumMyeongjo", "AppleMyungjo", Batang, serif',
-    georgia: 'Georgia, "NanumMyeongjo", Batang, serif',
-    palatino: '"Palatino Linotype", Palatino, "Book Antiqua", "NanumMyeongjo", Batang, serif',
-    modern: '"Segoe UI", "Helvetica Neue", Arial, "Malgun Gothic", sans-serif'
+    classic: '"Baskerville", "Baskerville Old Face", "Times New Roman", serif',
+    georgia: 'Georgia, serif',
+    palatino: '"Palatino Linotype", Palatino, "Book Antiqua", serif',
+    modern: '"Segoe UI", "Helvetica Neue", Arial, sans-serif'
   };
   const defaults = {
     version: 1,
     site: {
-      name: 'Jiyun Oh', nameKo: '', affiliation: 'Department of Economics, Kyungpook National University', affiliationKo: '경북대학교 경제학과',
-      bio: 'I study macroeconomics, firm heterogeneity, and behavioral economics. My recent work examines how sellers respond to lower offers in online resale markets.',
-      bioKo: '거시경제학, 기업 이질성, 행동경제학에 관심을 두고 연구합니다. 최근에는 온라인 재판매 시장에서 판매자가 시세보다 낮은 가격 제안에 어떻게 반응하는지 살펴보았습니다.',
-      email: 'dhwldbs5946@gmail.com', github: '', cv: 'cv.pdf',
-      photo: 'assets/profile.jpg', photoZoom: 110, photoY: 48,
-      font: 'georgia', background: '#fdfdfb', accent: '#265a80', language: 'en',
-      fields: [
-        { title: 'Macroeconomics', titleKo: '거시경제학', text: 'How do changes in the decisions of households and firms add up to fluctuations in the economy?', textKo: '가계와 기업의 의사결정 변화가 어떻게 경제 전체의 변동으로 이어질까요?' },
-        { title: 'Firm Heterogeneity', titleKo: '기업 이질성', text: 'Why do firms respond differently to the same economic shock, and how do those differences affect aggregate outcomes?', textKo: '같은 경제적 충격에 기업이 다르게 반응하는 이유는 무엇이며, 그 차이는 경제 전체에 어떤 영향을 미칠까요?' },
-        { title: 'Behavioral Economics', titleKo: '행동경제학', text: 'How do beliefs and expectations influence the choices people make under uncertainty?', textKo: '불확실한 상황에서 믿음과 기대는 사람들의 선택에 어떤 영향을 미칠까요?' }
-      ], papers: [{"title":"Why doesn’t scarcity guarantee seller power? Evidence from resale platform transactions","authors":"Jiyun Oh and Taehun Jung","journal":"Applied Economics Letters","year":"2026","url":"assets/resale-platforms.pdf","doi":"10.1080/13504851.2026.2773572","text":"Scarcity can strengthen sellers’ bargaining power in markets, but it does not always preserve it. Using approximately one million sneaker resale transactions from an auction platform, we examine how the interdependence of sellers’ decisions affects their bargaining power. Even among scarce products, sellers’ sensitivity to lower offers varies, shaping their ability to defend prevailing prices. Stronger sensitivity is associated with smaller subsequent declines in reference prices, whereas weaker sensitivity allows accepted discounts to enter future reference prices more widely. These findings suggest that sellers’ ability to defend prices depends on how their responses to lower offers interact through publicly observed transactions.","textKo":"희소성이 판매자의 협상력을 높일 수는 있지만, 그 힘이 항상 유지되는 것은 아닙니다. 경매 플랫폼의 운동화 재판매 거래 약 100만 건을 분석해 판매자들의 결정이 서로 어떻게 영향을 미치는지 살펴보았습니다. 희소한 상품이라도 낮은 가격 제안에 대한 판매자의 민감도는 달랐습니다. 민감도가 높을수록 이후 기준가격의 하락 폭이 작았고, 민감도가 낮을수록 할인된 거래가격이 이후 기준가격에 더 많이 반영되었습니다. 판매자가 가격을 지킬 수 있는지는 공개된 거래 내역을 통해 판매자들의 반응이 어떻게 맞물리는지에 달려 있습니다."}]
+      "name": "Jiyun Oh",
+      "affiliation": "Department of Economics, Kyungpook National University",
+      "bio": "I am a graduate student at Kyungpook National University, studying macroeconomics and behavioral economics.",
+      "email": "dhwldbs5946@gmail.com",
+      "github": "",
+      "cv": "cv.pdf",
+      "photo": "assets/profile.jpg",
+      "photoZoom": 110,
+      "photoY": 48,
+      "font": "georgia",
+      "background": "#fdfdfb",
+      "accent": "#265a80",
+      "fields": [
+        {
+          "title": "Macroeconomics",
+          "text": "How do changes in the decisions of households and firms add up to fluctuations in the economy?"
+        },
+        {
+          "title": "Firm Heterogeneity",
+          "text": "Why do firms respond differently to the same economic shock, and how do those differences affect aggregate outcomes?"
+        },
+        {
+          "title": "Behavioral Economics",
+          "text": "How do beliefs and expectations influence the choices people make under uncertainty?"
+        }
+      ],
+      "papers": [
+        {
+          "title": "Why doesn’t scarcity guarantee seller power? Evidence from resale platform transactions",
+          "authors": "Jiyun Oh and Taehun Jung",
+          "journal": "Applied Economics Letters",
+          "year": "2026",
+          "url": "assets/resale-platforms.pdf",
+          "doi": "10.1080/13504851.2026.2773572",
+          "text": "Scarcity can strengthen sellers’ bargaining power in markets, but it does not always preserve it. Using approximately one million sneaker resale transactions from an auction platform, we examine how the interdependence of sellers’ decisions affects their bargaining power. Even among scarce products, sellers’ sensitivity to lower offers varies, shaping their ability to defend prevailing prices. Stronger sensitivity is associated with smaller subsequent declines in reference prices, whereas weaker sensitivity allows accepted discounts to enter future reference prices more widely. These findings suggest that sellers’ ability to defend prices depends on how their responses to lower offers interact through publicly observed transactions."
+        }
+      ],
+      "showResearch": false
     },
     game: {
-      width: 768, cols: 24, rows: 15, brightness: 100, lighting: 100, rain: 72,
+      width: 576, cols: 24, rows: 15, brightness: 100, lighting: 100, rain: 72,
       floor: '#51404a', wall: '#3e4d61', glow: '#ffbd69', moon: '#83bcdf',
       player: { x: 11, y: 9, hair: '#191828', shirt: '#e4cdb6', skirt: '#78394b', src: '', sheet: false },
       cat: { x: 15, y: 10, src: '' },
@@ -104,36 +131,37 @@
   }
   function validate(raw) {
     const check = (test, msg) => { if (!test) throw new Error(msg); };
-    check(raw?.version === 1 && raw.site && raw.game, '버전 1의 홈페이지 설정 파일을 선택하세요.');
+    check(raw?.version === 1 && raw.site && raw.game, 'Choose a version 1 site configuration.');
     const {site:s, game:g} = clone(raw);
-    for (const group of [s, g, g.player, g.cat]) check(group && typeof group === 'object', '필수 항목이 없습니다.');
+    if (s.showResearch === undefined) s.showResearch = false;
+    for (const group of [s, g, g.player, g.cat]) check(group && typeof group === 'object', 'A required entry is missing.');
     for (const [group, schema] of [[s,defaults.site],[g,defaults.game],[g.player,defaults.game.player],[g.cat,defaults.game.cat]]) {
       for (const [key, sample] of Object.entries(schema)) {
-        check(typeof group[key] === typeof sample, key + ' 형식을 확인하세요.');
-        if (typeof sample === 'string' && sample.startsWith('#')) check(/^#[0-9a-f]{6}$/i.test(group[key]), '색상 코드를 확인하세요.');
-        if (Array.isArray(sample)) check(Array.isArray(group[key]), key + ' 목록을 확인하세요.');
+        check(typeof group[key] === typeof sample, key + ' has an invalid type.');
+        if (typeof sample === 'string' && sample.startsWith('#')) check(/^#[0-9a-f]{6}$/i.test(group[key]), 'Check the color code.');
+        if (Array.isArray(sample)) check(Array.isArray(group[key]), key + ' must be a list.');
       }
     }
-    check(s.name.trim() && ['en','ko'].includes(s.language) && Object.hasOwn(fonts,s.font), '이름, 언어, 서체를 확인하세요.');
-    check(integer(s.photoZoom,100,180) && integer(s.photoY,0,100), '사진 설정을 확인하세요.');
+    check(s.name.trim() && Object.hasOwn(fonts,s.font), 'Check the name and font.');
+    check(integer(s.photoZoom,100,180) && integer(s.photoY,0,100), 'Check the photo settings.');
     for (const item of [...s.papers,...s.fields]) {
-      check(typeof item?.title === 'string' && Object.values(item).every(v => typeof v === 'string'), '논문과 연구 분야 입력을 확인하세요.');
-      check(!item.url || link(item.url), '논문 링크는 파일 경로나 웹 주소로 입력하세요.');
+      check(typeof item?.title === 'string' && Object.values(item).every(v => typeof v === 'string'), 'Check the papers and research fields.');
+      check(!item.url || link(item.url), 'Use a path or URL for each paper.');
     }
-    check((!s.github || link(s.github)) && (!s.cv || link(s.cv)), '파일 경로나 웹 주소를 확인하세요.');
-    check([s.photo,g.player.src,g.cat.src].every(v => !v || asset(v)), '이미지 파일을 확인하세요.');
-    check(integer(g.cols,12,36) && integer(g.rows,9,24) && integer(g.width,320,1152), '방 크기를 확인하세요.');
-    check(integer(g.brightness,50,155) && integer(g.lighting,0,160) && integer(g.rain,0,100), '조명 또는 비 설정을 확인하세요.');
-    check(g.tiles.length === g.rows && g.tiles.every(r => typeof r === 'string' && r.length === g.cols && /^[WFTRX]+$/.test(r)), '타일맵을 확인하세요.');
+    check((!s.github || link(s.github)) && (!s.cv || link(s.cv)), 'Check the file path or website URL.');
+    check([s.photo,g.player.src,g.cat.src].every(v => !v || asset(v)), 'Check the image file.');
+    check(integer(g.cols,12,36) && integer(g.rows,9,24) && integer(g.width,320,1152), 'Check the room dimensions.');
+    check(integer(g.brightness,50,155) && integer(g.lighting,0,160) && integer(g.rain,0,100), 'Check the lighting or rain settings.');
+    check(g.tiles.length === g.rows && g.tiles.every(r => typeof r === 'string' && r.length === g.cols && /^[WFTRX]+$/.test(r)), 'Check the tile map.');
     const ids = new Set();
     for (const item of g.sprites) {
-      check(/^custom_[a-z0-9_]+$/.test(item.id) && !ids.has(item.id) && typeof item.name === 'string' && asset(item.src) && integer(item.w,1,10) && integer(item.h,1,10) && typeof item.solid === 'boolean', '추가한 스프라이트를 확인하세요.');
+      check(/^custom_[a-z0-9_]+$/.test(item.id) && !ids.has(item.id) && typeof item.name === 'string' && asset(item.src) && integer(item.w,1,10) && integer(item.h,1,10) && typeof item.solid === 'boolean', 'Check the custom sprites.');
       ids.add(item.id);
     }
-    check(g.objects.length <= g.cols * g.rows * 3, '오브젝트가 너무 많습니다.');
+    check(g.objects.length <= g.cols * g.rows * 3, 'There are too many objects.');
     for (const o of [...g.objects,g.player,g.cat]) {
       const d = (o === g.player || o === g.cat) ? {w:1,h:1} : info(g,o.type);
-      check(d && integer(o.x,0,g.cols-d.w) && integer(o.y,0,g.rows-d.h), '방 바깥의 오브젝트를 확인하세요.');
+      check(d && integer(o.x,0,g.cols-d.w) && integer(o.y,0,g.rows-d.h), 'An object is outside the room.');
     }
     return {version:1,site:s,game:g};
   }

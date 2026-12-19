@@ -4,27 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fdfdfb">
-  <meta name="description" content="Jiyun Oh, Department of Economics, Kyungpook National University. Research in macroeconomics, firm heterogeneity, and behavioral economics.">
+  <meta name="description" content="Jiyun Oh. I am a graduate student at Kyungpook National University, studying macroeconomics and behavioral economics.">
   <title>Jiyun Oh — Economics</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="game/game.css">
-  <script defer src="model.js"></script>
-  <script defer src="game/art.js"></script>
-  <script defer src="game/game.js"></script>
-  <script defer src="site.js"></script>
+  <!-- Change the asset revision when updating the layout or scripts. -->
+  <link rel="stylesheet" href="style.css?v=9802247d">
+  <link rel="stylesheet" href="game/game.css?v=facf938f">
+  <script defer src="model.js?v=ca5b64b4"></script>
+  <script defer src="game/art.js?v=82e6820e"></script>
+  <script defer src="game/game.js?v=c917d68c"></script>
+  <script defer src="site.js?v=0a60c0fe"></script>
 </head>
 <body>
   <main>
     <section id="about" class="intro" aria-labelledby="name">
       <div class="portrait">
-        <img id="profile" alt="Jiyun Oh" src="assets/profile.jpg" width="1074" height="1345" fetchpriority="high">
+        <img id="profile" alt="Jiyun Oh" src="assets/profile.jpg" width="168" height="210" fetchpriority="high">
       </div>
       <div class="identity">
         <h1 id="name">Jiyun Oh</h1>
         <p id="affiliation">Department of Economics, Kyungpook National University</p>
       </div>
-      <p id="bio">I study macroeconomics, firm heterogeneity, and behavioral economics. My recent work examines how sellers respond to lower offers in online resale markets.</p>
+      <p id="bio">I am a graduate student at Kyungpook National University, studying macroeconomics and behavioral economics.</p>
       <div id="contact">
         <div class="email">
           <a data-mail href="mailto:dhwldbs5946@gmail.com"><span data-email>dhwldbs5946@gmail.com</span></a>
@@ -38,40 +39,17 @@
         <a href="cv.pdf" data-cv>CV</a>
         <a id="other" hidden>GitHub</a>
       </div>
-      <div class="languages" hidden>
-        <button type="button" lang="en" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
-        <button type="button" lang="ko" data-lang="ko" aria-pressed="false" aria-label="한국어">KO</button>
-      </div>
-    </section>
-    <section id="research" aria-labelledby="research-title">
-      <h2 id="research-title" data-label="research">Research</h2>
-      <div id="papers">
-        <article class="paper">
-          <h3><a href="assets/resale-platforms.pdf">Why doesn’t scarcity guarantee seller power? Evidence from resale platform transactions</a></h3>
-          <p class="byline">Jiyun Oh and Taehun Jung · Applied Economics Letters, 2026</p>
-          <div class="paper-links">
-            <a href="assets/resale-platforms.pdf">PDF</a>
-            <a href="https://doi.org/10.1080/13504851.2026.2773572">DOI</a>
-          </div>
-        </article>
-      </div>
     </section>
   </main>
   <footer>
-    <div class="end">
-      <span id="copyright">© Jiyun Oh</span>
-      <button id="secret" aria-expanded="false" aria-controls="night" hidden>
-        <canvas width="28" height="22" id="kitten" aria-hidden="true"></canvas>
-        <span data-label="hours">After hours</span>
-      </button>
-    </div>
-    <div id="night" hidden></div>
+    <section id="night" aria-label="After hours"></section>
+    <small id="copyright">© Jiyun Oh</small>
   </footer>
   <dialog id="cv">
     <form method="dialog"><button class="close" aria-label="Close">×</button></form>
-    <h2 data-label="cv">Curriculum Vitae</h2>
+    <h2>Curriculum Vitae</h2>
     <p id="cv-message"></p>
-    <a id="request" data-label="request">Request CV by email</a>
+    <a id="request">Request CV by email</a>
   </dialog>
 </body>
 </html>

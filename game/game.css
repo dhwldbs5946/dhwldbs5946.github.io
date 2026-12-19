@@ -1,7 +1,7 @@
 .night-frame {
   width: min(100%,var(--room-size));
   background:#171725; color:#ebdfcf;
-  margin:0 auto; font:15px/1.5 Georgia, "NanumMyeongjo", Batang, serif;
+  margin:0 auto; font:15px/1.5 Georgia, serif;
 }
 .night-bar { display:flex; align-items:center; padding:9px 17px; gap:18px; background:#1b1b29; }
 .night-title { font-style: italic; font-size:18px; margin-right:auto; }
@@ -11,7 +11,7 @@
 .night-canvas { display:block; width:100%; height:auto; image-rendering:pixelated; touch-action:manipulation; cursor:crosshair; }
 .night-canvas:focus-visible { outline:1px solid #f6cf93; outline-offset:-1px; }
 .night-message { min-height:56px; padding:16px 22px; margin:0; text-align:center; text-wrap:balance; }
-.night-help { font:13px/1.7 "Segoe UI", Arial, "Malgun Gothic", sans-serif; color:var(--soft, #69635d); text-align:center; margin:13px auto 0; text-wrap:balance; }
+.night-help { font:13px/1.7 "Segoe UI", Arial, sans-serif; color:var(--soft, #69635d); text-align:center; margin:13px auto 0; text-wrap:balance; }
 @media(max-width:550px){
   .night-title { font-size:15px; }
   .night-bar { font-size:13px; gap:10px; padding:8px; }

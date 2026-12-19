@@ -27,12 +27,12 @@
       return {order,path,has:p=>prev.has(id(p))};
     }
     const player=at(g.player.x,g.player.y),cat=at(g.cat.x,g.cat.y);
-    if(!player||!cat)return {error:'연구자와 고양이를 가구가 없는 바닥 위에 배치하세요.'};
-    if(id(player)===id(cat))return {error:'연구자와 고양이의 시작 위치를 분리하세요.'};
+    if(!player||!cat)return {error:'Place both characters on clear floor tiles.'};
+    if(id(player)===id(cat))return {error:'Choose different starting tiles for the two characters.'};
     const reachable=explore(player);
-    if(!reachable.has(cat))return {error:'연구자가 고양이에게 갈 수 있는 길을 열어 주세요.'};
+    if(!reachable.has(cat))return {error:'Leave a clear path to the cat.'};
     const spots=reachable.order.filter(p=>distance(p,player)>1&&distance(p,cat)>1);
-    if(spots.length<3)return {error:'걸어갈 수 있는 바닥을 늘려 원고 세 장을 놓을 자리를 확보하세요.'};
+    if(spots.length<3)return {error:'Leave enough reachable floor space for three pages.'};
     const notes=[];
     for(const [px,py] of [[.18,.64],[.49,.36],[.84,.80]]) {
       const target={x:Math.floor(px*g.cols),y:Math.floor(py*g.rows)};
@@ -70,10 +70,9 @@
     }
     return {note,toggle,stop:()=>ac?.close(),pause:()=>ac?.suspend()};
   }
-  function mount(host,g,ko=false) {
-    const lang=(en,kr)=>ko?kr:en;
+  function mount(host,g) {
     const world=navigation(g);
-    if(world.error) {host.textContent=lang('This room needs a clear path.',world.error);return ()=>{};}
+    if(world.error) {host.textContent='This room needs a clear path.';return ()=>{};}
     const {cat,notes,at,explore}=world;
     const sound=ambience();
     host.replaceChildren();
@@ -83,17 +82,17 @@
     };
     host.style.setProperty('--room-size',g.width+'px');
     const frame=make('div','night-frame',host), bar=make('div','night-bar',frame);
-    make('span','night-title',bar,lang('After hours','불 꺼진 연구실'));
+    make('span','night-title',bar,'After hours');
     const count=make('span','night-count',bar);
-    const volume=make('button','night-button',bar,lang('Sound off','소리 끔'));
+    const volume=make('button','night-button',bar,'Sound off');
     volume.setAttribute('aria-pressed','false');
-    const replay=make('button','night-button',bar,lang('Restart','다시 시작'));
+    const replay=make('button','night-button',bar,'Restart');
     const canvas=make('canvas','night-canvas',frame);
     canvas.tabIndex=0;
-    canvas.setAttribute('aria-label',lang('Explore the study. Move with the arrow keys or tap a spot.','연구실 탐색. 방향키로 이동하거나 원하는 곳을 누르세요.'));
+    canvas.setAttribute('aria-label','Explore the study. Move with the arrow keys or tap a spot.');
     const text=make('p','night-message',frame);
     text.setAttribute('role','status');
-    make('p','night-help',host,lang('Click or tap to walk and inspect  ·  Arrow keys or WASD to move  ·  Space to interact','클릭 또는 터치로 이동하고 조사하기  ·  방향키나 WASD로 이동  ·  스페이스로 조사'));
+    make('p','night-help',host,'Click or tap to walk and inspect  ·  Arrow keys or WASD to move  ·  Space to interact');
     const paint=NightArt.scene(canvas,g);
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const keys={arrowdown:0,s:0,arrowleft:1,a:1,arrowright:2,d:2,arrowup:3,w:3};
@@ -102,14 +101,14 @@
     const total=()=>notes.filter(n=>n.found).length;
     const say=str=>{text.textContent=str;};
     function score() {
-      count.textContent=lang('Pages ','원고 ')+total()+' / 3';
+      count.textContent='Pages '+total()+' / 3';
     }
     function reset() {
       notes.forEach(n=>n.found=false);
       pos=world.player;dir=0;stride=1;target=null;lastMove=-500;
       queue=[];held.clear();action=null;happyUntil=0;finished=false;
-      say(lang('A draft scattered in the night. Find three glimmers, then visit the cat.','밤사이 원고가 흩어졌다. 반짝이는 세 장을 모아 고양이에게 돌아가자.'));
-      score();replay.textContent=lang('Restart','다시 시작');
+      say('A draft scattered in the night. Find three glimmers, then visit the cat.');
+      score();replay.textContent='Restart';
     }
     reset();
     function inspect(p) {
@@ -118,32 +117,32 @@
       if(item) {
         item.found=true;score();sound.note(total());
         say([
-          lang('A paw print in the margin. Two pages left.','여백에 작은 발자국이 있다. 두 장 남았다.'),
-          lang('The ink is still damp. One more page.','잉크가 아직 마르지 않았다. 이제 한 장만 더.'),
-          lang('The draft is complete. The black cat is waiting.','원고를 모두 찾았다. 검은 고양이가 기다리고 있다.')
+          'A paw print in the margin. Two pages left.',
+          'The ink is still damp. One more page.',
+          'The draft is complete. The black cat is waiting.'
         ][total()-1]);
       } else if(distance(pos,cat)<=1 && (!p||distance(cat,p)===0)) {
         happyUntil=performance.now()+1700;
         if(total()===3) {
           finished=true;dir=0;held.clear();queue=[];sound.note(3);sound.note(4);
-          say(lang('The cat curls up on the last page. The rain softens. Time to go home.','고양이가 마지막 장 위에 웅크렸다. 빗소리가 잦아든다. 이제 집에 갈 시간이다.'));
-          replay.textContent=lang('Play again','한 번 더');
+          say('The cat curls up on the last page. The rain softens. Time to go home.');
+          replay.textContent='Play again';
         } else {
-          sound.note(0);say(lang('A quiet purr. Its eyes follow the glints of paper.','얕게 가르랑거린다. 고양이의 시선이 반짝이는 종잇조각을 쫓는다.'));
+          sound.note(0);say('A quiet purr. Its eyes follow the glints of paper.');
         }
       } else {
         const [dx,dy]=directions[dir];
         const aim=p||{x:pos.x+dx,y:pos.y+dy};
         const obj=g.objects.find(o=>Study.info(g,o.type).layer!=='mat'&&Study.contains(g,o,aim.x,aim.y));
         const words={
-          window:lang('A single window is lit across the courtyard.','맞은편 건물에 불 켜진 창이 하나 있다.'),
-          computer:lang('The cursor blinks at the end of a very long sentence.','긴 문장 끝에서 커서만 깜박인다.'),
-          desk:lang('The tea has gone cold. A moth circles the lamp.','차는 이미 식었다. 작은 나방이 스탠드 주위를 맴돈다.'),
-          shelf:lang('Someone left a pressed leaf between two old journals.','오래된 학술지 사이에 납작해진 나뭇잎이 있다.'),
-          door:lang('The corridor beyond the door is silent.','문 너머 복도는 조용하다.'),
-          sofa:lang('A warm hollow in the cushion, just the size of a cat.','고양이만큼 폭 꺼진 자리에 온기가 남아 있다.')
+          window:'A single window is lit across the courtyard.',
+          computer:'The cursor blinks at the end of a very long sentence.',
+          desk:'The tea has gone cold. A moth circles the lamp.',
+          shelf:'Someone left a pressed leaf between two old journals.',
+          door:'The corridor beyond the door is silent.',
+          sofa:'A warm hollow in the cushion, just the size of a cat.'
         };
-        say(words[obj?.type]||lang('Only the ticking of a clock and the sound of rain.','시계 초침과 창밖의 빗소리만 들린다.'));
+        say(words[obj?.type]||'Only the ticking of a clock and the sound of rain.');
       }
     }
     function go(event) {
@@ -208,7 +207,7 @@
         cat,happy:now<happyUntil||finished,ready:total()===3,finished,ping:queue.at(-1)});
     }
     function updateSound(on) {
-      volume.textContent=on?lang('Sound on','소리 켬'):lang('Sound off','소리 끔');
+      volume.textContent=on?'Sound on':'Sound off';
       volume.setAttribute('aria-pressed',String(on));
     }
     volume.onclick=async()=>{try {updateSound(await sound.toggle());}catch {volume.disabled=true;}};

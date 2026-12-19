@@ -2,11 +2,8 @@
   "version": 1,
   "site": {
     "name": "Jiyun Oh",
-    "nameKo": "",
     "affiliation": "Department of Economics, Kyungpook National University",
-    "affiliationKo": "경북대학교 경제학과",
-    "bio": "I study macroeconomics, firm heterogeneity, and behavioral economics. My recent work examines how sellers respond to lower offers in online resale markets.",
-    "bioKo": "거시경제학, 기업 이질성, 행동경제학에 관심을 두고 연구합니다. 최근에는 온라인 재판매 시장에서 판매자가 시세보다 낮은 가격 제안에 어떻게 반응하는지 살펴보았습니다.",
+    "bio": "I am a graduate student at Kyungpook National University, studying macroeconomics and behavioral economics.",
     "email": "dhwldbs5946@gmail.com",
     "github": "",
     "cv": "cv.pdf",
@@ -16,25 +13,18 @@
     "font": "georgia",
     "background": "#fdfdfb",
     "accent": "#265a80",
-    "language": "en",
     "fields": [
       {
         "title": "Macroeconomics",
-        "titleKo": "거시경제학",
-        "text": "How do changes in the decisions of households and firms add up to fluctuations in the economy?",
-        "textKo": "가계와 기업의 의사결정 변화가 어떻게 경제 전체의 변동으로 이어질까요?"
+        "text": "How do changes in the decisions of households and firms add up to fluctuations in the economy?"
       },
       {
         "title": "Firm Heterogeneity",
-        "titleKo": "기업 이질성",
-        "text": "Why do firms respond differently to the same economic shock, and how do those differences affect aggregate outcomes?",
-        "textKo": "같은 경제적 충격에 기업이 다르게 반응하는 이유는 무엇이며, 그 차이는 경제 전체에 어떤 영향을 미칠까요?"
+        "text": "Why do firms respond differently to the same economic shock, and how do those differences affect aggregate outcomes?"
       },
       {
         "title": "Behavioral Economics",
-        "titleKo": "행동경제학",
-        "text": "How do beliefs and expectations influence the choices people make under uncertainty?",
-        "textKo": "불확실한 상황에서 믿음과 기대는 사람들의 선택에 어떤 영향을 미칠까요?"
+        "text": "How do beliefs and expectations influence the choices people make under uncertainty?"
       }
     ],
     "papers": [
@@ -45,13 +35,13 @@
         "year": "2026",
         "url": "assets/resale-platforms.pdf",
         "doi": "10.1080/13504851.2026.2773572",
-        "text": "Scarcity can strengthen sellers’ bargaining power in markets, but it does not always preserve it. Using approximately one million sneaker resale transactions from an auction platform, we examine how the interdependence of sellers’ decisions affects their bargaining power. Even among scarce products, sellers’ sensitivity to lower offers varies, shaping their ability to defend prevailing prices. Stronger sensitivity is associated with smaller subsequent declines in reference prices, whereas weaker sensitivity allows accepted discounts to enter future reference prices more widely. These findings suggest that sellers’ ability to defend prices depends on how their responses to lower offers interact through publicly observed transactions.",
-        "textKo": "희소성이 판매자의 협상력을 높일 수는 있지만, 그 힘이 항상 유지되는 것은 아닙니다. 경매 플랫폼의 운동화 재판매 거래 약 100만 건을 분석해 판매자들의 결정이 서로 어떻게 영향을 미치는지 살펴보았습니다. 희소한 상품이라도 낮은 가격 제안에 대한 판매자의 민감도는 달랐습니다. 민감도가 높을수록 이후 기준가격의 하락 폭이 작았고, 민감도가 낮을수록 할인된 거래가격이 이후 기준가격에 더 많이 반영되었습니다. 판매자가 가격을 지킬 수 있는지는 공개된 거래 내역을 통해 판매자들의 반응이 어떻게 맞물리는지에 달려 있습니다."
+        "text": "Scarcity can strengthen sellers’ bargaining power in markets, but it does not always preserve it. Using approximately one million sneaker resale transactions from an auction platform, we examine how the interdependence of sellers’ decisions affects their bargaining power. Even among scarce products, sellers’ sensitivity to lower offers varies, shaping their ability to defend prevailing prices. Stronger sensitivity is associated with smaller subsequent declines in reference prices, whereas weaker sensitivity allows accepted discounts to enter future reference prices more widely. These findings suggest that sellers’ ability to defend prices depends on how their responses to lower offers interact through publicly observed transactions."
       }
-    ]
+    ],
+    "showResearch": false
   },
   "game": {
-    "width": 768,
+    "width": 576,
     "cols": 24,
     "rows": 15,
     "brightness": 100,

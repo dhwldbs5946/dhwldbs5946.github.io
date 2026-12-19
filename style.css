@@ -4,8 +4,8 @@
   --soft: #5f666d;
   --accent: #265a80;
   --line: #dedfdf;
-  --serif: Georgia, "Times New Roman", "NanumMyeongjo", Batang, serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "Malgun Gothic", sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   scroll-padding-top: 28px;
 }
 * { box-sizing:border-box; }
@@ -36,13 +36,9 @@ button { font:inherit; background:none; border:none; padding:0; cursor:pointer; 
 .portrait { grid-row:1/4; aspect-ratio:4/5; overflow:hidden; }
 .portrait img { display:block; width:100%; height:100%; object-fit:cover; transform:scale(1.1); }
 .no-photo { grid-template-columns:1fr; }
-.identity h1 { padding-right:76px; }
 #affiliation { font:16px/1.5 var(--sans); margin-top:6px; color:var(--soft); }
 #bio,.abstract { white-space:pre-line; text-wrap:pretty; }
-.languages { position:absolute; top:4px; right:0; display:flex; gap:12px; color:var(--soft); font:13px var(--sans); }
-.languages button { color:inherit; padding:7px 0; }
-.languages [aria-pressed=true] { color:var(--ink); font-weight:600; }
-#contact,.email,.paper-links,.end,#secret { display:flex; align-items:center; }
+#contact,.email,.paper-links { display:flex; align-items:center; }
 #contact,.paper-links { flex-wrap:wrap; gap:8px 22px; font:15px/1.6 var(--sans); }
 .email { position:relative; min-width:0; }
 #copy { display:grid; place-items:center; padding:6px; color:var(--soft); }
@@ -57,17 +53,13 @@ h3 a { color:inherit; }
 .paper-links { margin-top:10px; }
 .paper-links button[aria-expanded=true] { text-decoration:underline; }
 .abstract { margin-top:15px; max-width:44em; }
-.end { justify-content:space-between; margin-top:56px; padding-top:17px; border-top:1px solid var(--line); font:13px/1.6 var(--sans); color:var(--soft); }
-#secret { gap:6px; color:inherit; padding:4px 0; }
-#kitten { width:24px; height:auto; image-rendering:pixelated; }
-#night { margin-top:20px; }
+footer { margin-top:54px; padding-top:42px; border-top:1px solid var(--line); }
+#copyright { display:block; margin-top:32px; text-align:center; font:13px/1.6 var(--sans); color:var(--soft); }
 dialog { background:var(--paper); color:var(--ink); padding:28px; border:1px solid var(--line); width:min(400px,90vw); }
 dialog::backdrop { background:#171b1f44; }
 dialog p { margin:16px 0; }
 dialog a { font:15px var(--sans); }
 .close { position:absolute; right:12px; top:10px; padding:4px 8px; font:22px var(--sans); color:inherit; }
-html[lang=ko] { word-break:keep-all; }
-html[lang=ko] #bio,html[lang=ko] .abstract { font-family:var(--sans); font-size:16px; line-height:1.8; }
 @media (max-width:800px) {
   body { width:calc(100% - 56px); padding-top:52px; }
   .intro { grid-template-columns:144px minmax(0,1fr); gap:14px 28px; }
@@ -78,10 +70,8 @@ html[lang=ko] #bio,html[lang=ko] .abstract { font-family:var(--sans); font-size:
   body { width:calc(100% - 44px); padding:38px 0 28px; font-size:16px; }
   .intro { grid-template-columns:94px minmax(0,1fr); gap:18px 20px; }
   .portrait { grid-row:1; }
-  .identity { position:relative; }
-  .identity h1 { padding-right:0; font-size:29px; }
+  .identity h1 { font-size:29px; }
   #affiliation { font-size:14px; line-height:1.45; }
-  .languages { font-size:12px; right:0; top:-35px; gap:14px; }
   #contact,#bio { grid-column:1/-1; }
   #contact,.paper-links { gap:6px 18px; }
   #research { margin-top:34px; padding-top:27px; }
@@ -91,7 +81,7 @@ html[lang=ko] #bio,html[lang=ko] .abstract { font-family:var(--sans); font-size:
   .byline { font-size:14px; }
   .byline span { display:block; }
   .byline .divider { display:none; }
-  .end { margin-top:35px; padding-top:14px; }
+  footer { margin-top:35px; padding-top:30px; }
 }
 @media (max-width:365px) {
   body { width:calc(100% - 32px); }
@@ -100,7 +90,7 @@ html[lang=ko] #bio,html[lang=ko] .abstract { font-family:var(--sans); font-size:
   #contact { font-size:14px; column-gap:12px; }
 }
 @media print {
-  .languages, #copy, footer, dialog, .paper-links { display:none; }
+  #copy, footer, dialog, .paper-links { display:none; }
   body { width:100%; padding-top:0; }
   .paper { break-inside:avoid; }
 }
