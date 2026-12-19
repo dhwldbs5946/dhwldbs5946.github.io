@@ -2,9 +2,9 @@
   'use strict';
   const $=s=>document.querySelector(s), all=s=>document.querySelectorAll(s);
   const labels={
-    about:['About','소개'], research:['Research','연구'], contact:['Contact','연락처'],
+    research:['Research','연구'],
     cv:['Curriculum Vitae','이력서'], request:['Request CV by email','이메일로 이력서 요청'],
-    hours:['After hours','연구실의 밤'], top:['Back to top','맨 위로']
+    hours:['After hours','연구실의 밤']
   };
   let config, ko=false, destroyGame, copiedTimer;
   const tr=(en,kr)=>ko?kr:en;
@@ -17,38 +17,30 @@
     const el=document.createElement(tag);
     el.textContent=txt;el.className=cls;parent.append(el);return el;
   }
-  function icon(parent,id) {
-    const ns='http://www.w3.org/2000/svg';
-    const svg=document.createElementNS(ns,'svg'),use=document.createElementNS(ns,'use');
-    svg.setAttribute('class','arrow');svg.setAttribute('aria-hidden','true');
-    use.setAttribute('href','#i-'+id);
-    svg.append(use);parent.append(svg);
-  }
-  function publication(paper,index) {
-    const item=node('article',$('#papers'),'','paper');
-    node('div',item,paper.year||String(index+1).padStart(2,'0'),'year');
-    const body=node('div',item),title=node('h3',body);
+  function publication(paper,index,isPaper) {
+    const body=node('article',$('#papers'),'','paper'),title=node('h3',body);
     const url=Study.link(paper.url);
     const doi=paper.doi && ('https://doi.org/'+paper.doi.trim().replace(/^https?:\/\/doi\.org\//i,''));
     if(url||doi)blankDocument(node('a',title,localized(paper,'title')),url||doi);
     else title.textContent=localized(paper,'title');
-    if(paper.authors||paper.journal) {
-      const meta=node('p',body,paper.authors,'byline');
-      if(paper.authors&&paper.journal) node('span',meta,'·');
-      if(paper.journal)node('em',meta,paper.journal);
+    const citation=[paper.journal,paper.year].filter(Boolean).join(', ');
+    if(paper.authors||citation) {
+      const meta=node('p',body,'','byline');
+      if(paper.authors)node('span',meta,paper.authors);
+      if(paper.authors&&citation)node('span',meta,' · ','divider');
+      if(citation)node('span',meta,citation);
     }
     const links=node('div',body,'','paper-links');
     const text=localized(paper,'text');
     if(text) {
-      const button=node('button',links,paper.year||paper.authors?tr('Abstract','초록'):tr('Details','자세히'));
+      const button=node('button',links,isPaper?tr('Abstract','초록'):tr('Details','자세히'));
       const paragraph=node('p',body,text,'abstract');
       paragraph.hidden=true;paragraph.id='abstract-'+index;
-      icon(button,'plus');
       button.setAttribute('aria-controls',paragraph.id);button.setAttribute('aria-expanded','false');
       button.onclick=()=>{paragraph.hidden=!paragraph.hidden;button.setAttribute('aria-expanded',String(!paragraph.hidden));};
     }
     for(const [label,dest] of [['PDF',url],['DOI',doi]]) if(dest) {
-      const a=node('a',links,label);icon(a,'out');blankDocument(a,dest);
+      blankDocument(node('a',links,label),dest);
     }
   }
   const mail=()=> 'mailto:'+encodeURIComponent(config.site.email.trim()).replace(/%40/g,'@');
@@ -64,14 +56,12 @@
     const rgb=[1,3,5].map(i=>parseInt(s.background.slice(i,i+2),16));
     const dark=rgb[0]*.299+rgb[1]*.587+rgb[2]*.114<146;
     for(const [key,val] of Object.entries({paper:s.background,accent:s.accent,serif:Study.fonts[s.font],
-        ink:dark?'#f3ece0':'#272621',soft:dark?'#d1c9bc':'#645f55',line:dark?'#ffffff38':'#54412836'}))root.style.setProperty('--'+key,val);
-    $('.brand').setAttribute('aria-label',name);
+        ink:dark?'#f2f3f4':'#202327',soft:dark?'#c2c8ce':'#5f666d',line:dark?'#ffffff38':'#20232724'}))root.style.setProperty('--'+key,val);
+    $('.languages').hidden=false;
     all('[data-label]').forEach(el=>el.textContent=labels[el.dataset.label][ko?1:0]);
     all('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.lang===root.lang)));
-    $('nav').setAttribute('aria-label',tr('Main','메뉴'));
     $('#name').textContent=name;$('#affiliation').textContent=aff;
     $('#bio').textContent=localized(s,'bio');
-    $('#office').textContent=aff;
     $('#copyright').textContent='© '+new Date().getFullYear()+' '+name;
     const photo=$('#profile');
     const togglePhoto=enabled=>{
@@ -87,11 +77,11 @@
     photo.style.objectPosition='50% '+s.photoY+'%';photo.style.transformOrigin='50% '+s.photoY+'%';
     $('#papers').replaceChildren();
     const list=s.papers.filter(p=>p.title.trim());
-    (list.length ? list : s.fields).forEach(publication);
+    (list.length ? list : s.fields).forEach((p,i)=>publication(p,i,list.length>0));
     all('[data-mail]').forEach(el=>{el.href=mail();el.hidden=!s.email;});
     all('[data-email]').forEach(el=>el.textContent=s.email);
     $('#copy').setAttribute('aria-label',tr('Copy email address','이메일 주소 복사'));
-    $('#copy').hidden=!s.email;$('#copied').textContent='';
+    $('.email').hidden=!s.email;$('#copied').textContent='';
     $('#other').hidden=!s.github;
     if(s.github)blankDocument($('#other'),Study.link(s.github));
     all('[data-cv]').forEach(el=>{el.href=Study.link(s.cv)||'#cv';});
@@ -154,17 +144,8 @@
     if(!config || el.dataset.lang===root.lang)return;
     ko=el.dataset.lang==='ko';paint();
   });
-  function currentNav() {
-    let id='about';
-    if(scrollY>24 && innerHeight+scrollY>=document.documentElement.scrollHeight-4)id=location.hash==='#research'?'research':'contact';
-    else for(const key of ['research','contact']) if($('#'+key).getBoundingClientRect().top<innerHeight*.36)id=key;
-    all('nav [data-label]').forEach(el=>{
-      if(el.dataset.label===id)el.setAttribute('aria-current','location');else el.removeAttribute('aria-current');
-    });
-  }
-  addEventListener('scroll',currentNav,{passive:true});addEventListener('hashchange',currentNav);
   function show(data) {
-    config=data;ko=config.site.language==='ko';paint();currentNav();
+    config=data;ko=config.site.language==='ko';paint();
   }
   // A local preview frame can receive unsaved settings. Public pages never listen.
   const local=['127.0.0.1','localhost','[::1]'].includes(location.hostname)||location.protocol==='file:';

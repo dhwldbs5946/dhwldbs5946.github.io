@@ -33,11 +33,11 @@
     version: 1,
     site: {
       name: 'Jiyun Oh', nameKo: '', affiliation: 'Department of Economics, Kyungpook National University', affiliationKo: '경북대학교 경제학과',
-      bio: 'My research interests are in macroeconomics, firm heterogeneity, and behavioral economics. My recent work examines how sellers respond to lower offers in online resale markets.',
+      bio: 'I study macroeconomics, firm heterogeneity, and behavioral economics. My recent work examines how sellers respond to lower offers in online resale markets.',
       bioKo: '거시경제학, 기업 이질성, 행동경제학에 관심을 두고 연구합니다. 최근에는 온라인 재판매 시장에서 판매자가 시세보다 낮은 가격 제안에 어떻게 반응하는지 살펴보았습니다.',
       email: 'dhwldbs5946@gmail.com', github: '', cv: 'cv.pdf',
       photo: 'assets/profile.jpg', photoZoom: 110, photoY: 48,
-      font: 'classic', background: '#faf8f1', accent: '#823934', language: 'en',
+      font: 'georgia', background: '#fdfdfb', accent: '#265a80', language: 'en',
       fields: [
         { title: 'Macroeconomics', titleKo: '거시경제학', text: 'How do changes in the decisions of households and firms add up to fluctuations in the economy?', textKo: '가계와 기업의 의사결정 변화가 어떻게 경제 전체의 변동으로 이어질까요?' },
         { title: 'Firm Heterogeneity', titleKo: '기업 이질성', text: 'Why do firms respond differently to the same economic shock, and how do those differences affect aggregate outcomes?', textKo: '같은 경제적 충격에 기업이 다르게 반응하는 이유는 무엇이며, 그 차이는 경제 전체에 어떤 영향을 미칠까요?' },
