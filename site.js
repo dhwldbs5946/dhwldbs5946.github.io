@@ -79,28 +79,19 @@
     $('.email').hidden=!s.email;$('#copied').textContent='';
     $('#other').hidden=!s.github;
     if(s.github)blankDocument($('#other'),Study.link(s.github));
-    all('[data-cv]').forEach(el=>{el.href=Study.link(s.cv)||'#cv';});
+    const cvUrl=Study.link(s.cv);
+    const cvLink=$('[data-cv]');
+    cvLink.href=cvUrl||'#cv';
+    cvLink.onclick=cvUrl ? null : event=>{
+      event.preventDefault();
+      $('#cv').showModal();
+    };
     $('#request').href=mail()+'?subject='+encodeURIComponent('CV request');
     $('#request').hidden=!s.email;
     $('#cv-message').textContent=s.email?'Please email me for a copy of my CV.':'My CV is currently unavailable.';
     const room=$('#night');
     destroyGame?.();
     destroyGame=NightGame.mount(room,config.game);
-  }
-  async function cv(event) {
-    event.preventDefault();
-    const url=Study.link(config.site.cv);
-    if(url) {
-      const external=/^https?:\/\//i.test(url);
-      if(external) {window.open(url,'_blank','noopener,noreferrer');return;}
-      if(location.protocol!=='file:') {
-        try {
-          const r=await fetch(url,{method:'HEAD',cache:'no-store'});
-          if(r.ok && !r.headers.get('content-type')?.includes('text/html')) {location.assign(url);return;}
-        } catch { /* A missing optional CV is handled below. */ }
-      }
-    }
-    $('#cv').showModal();
   }
   $('#copy').onclick=async()=>{
     clearTimeout(copiedTimer);
@@ -114,7 +105,6 @@
     }
     copiedTimer=setTimeout(()=>$('#copied').textContent='',2000);
   };
-  all('[data-cv]').forEach(el=>el.addEventListener('click',cv));
   function show(data) {
     config=data;paint();
   }

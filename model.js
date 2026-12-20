@@ -37,7 +37,7 @@
       "bio": "I am a graduate student at Kyungpook National University, studying macroeconomics and behavioral economics.",
       "email": "dhwldbs5946@gmail.com",
       "github": "",
-      "cv": "cv.pdf",
+      "cv": "CV.pdf",
       "photo": "assets/profile.jpg",
       "photoZoom": 110,
       "photoY": 48,
