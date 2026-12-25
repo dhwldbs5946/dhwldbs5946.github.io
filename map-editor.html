@@ -1,0 +1,45 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>맵 편집</title>
+<link rel="stylesheet" href="game/game.css">
+<style>body{background:#242432;color:#eee;font:15px system-ui;margin:3vw}main{display:grid;grid-template-columns:2fr 1fr;gap:18px}textarea{background:#181822;color:#f3d6ab;width:100%;height:74vh;font:14px monospace}button,select{padding:8px;margin:6px}output{color:#ffbc80}@media(max-width:800px){main{display:block}}</style>
+<script src="model.js"></script><script src="game/art.js"></script><script src="game/story.js"></script><script src="game/game.js"></script>
+<h2>맵 편집</h2>
+<select id="rooms"></select><button id="apply">미리보기 갱신</button><button id="save">story.js 저장</button><output></output>
+<main><div><div id="preview"></div><p>미리보기에서 이동 · Shift + 클릭으로 선택한 항목 배치</p><select id="items"></select><p>오른쪽 JSON에서 이벤트 조건, 음원 경로, 시간(ms), 복장 색상과 좌표를 수정할 수 있습니다.</p></div><textarea spellcheck="false"></textarea></main>
+<script>
+const $=s=>document.querySelector(s),area=$('textarea'),rooms=$('#rooms'),items=$('#items')
+let stop,data=structuredClone(story)
+const serialize=()=>JSON.stringify(data,null,2).replace(/\[\s*("[^"\n]+"|\d+)(?:,\s*(?:"[^"\n]+"|\d+|null))+\s*\]/g,s=>JSON.stringify(JSON.parse(s)))
+area.value=serialize()
+for(const id in data.rooms)rooms.add(new Option(id,id))
+function render(){
+  const choice=items.value
+  try{
+    data=JSON.parse(area.value)
+    const r=data.rooms[rooms.value]
+    items.length=0
+    for(const group of ['objects','props','events'])r[group].forEach(([type,x,y],i)=>{
+      items.add(new Option(group+' · '+type+' ('+x+', '+y+')',group+':'+i))
+    })
+    if([...items.options].some(o=>o.value===choice))items.value=choice
+    stop?.()
+    stop=NightGame.mount($('#preview'),Study.defaults.game,data,rooms.value)
+    $('canvas').addEventListener('click',e=>{
+      if(!e.shiftKey)return
+      e.stopImmediatePropagation()
+      const [group,i]=items.value.split(':')
+      r[group][i].splice(1,2,Math.floor(e.offsetX*e.target.width/16/e.target.clientWidth),Math.floor(e.offsetY*e.target.height/16/e.target.clientHeight))
+      area.value=serialize();render()
+    },true)
+    $('output').textContent=''
+    return true
+  }catch(e){$('output').textContent=e.message;return false}
+}
+rooms.onchange=$('#apply').onclick=render
+$('#save').onclick=()=>{
+  if(!render())return
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob(['window.story = '+serialize()],{type:'text/javascript'}))
+  a.download='story.js';a.click()
+}
+render()
+</script></html>

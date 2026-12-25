@@ -507,6 +507,11 @@
     }
     const rows=direction===0?face:direction===3?[...rear,...face.slice(rear.length)]:side;
     stamp(rows,palette,x-9,y-31+bob,direction===1);
+    if(settings.long){
+      r(x-6,y-7+bob,12,4,skirt);r(x-7,y-4+bob,14,1,ink)
+    }else if(settings.uniform&&direction===0){
+      r(x-3,y-15+bob,7,2,skirt);r(x,y-14+bob,2,4,'#953047')
+    }
     if(t%5300>5110 && direction===0) for(const a of [-4,2]){
       r(x+a,y-20+bob,2,2,palette.p);r(x+a,y-19+bob,2,1,ink);
     }
@@ -643,7 +648,7 @@
       const kx=round(k.x*S+8)+(overlap?(p.x>g.cols-2?-13:13):0);
       const ky=round((k.y+1)*S);
       const actors=[
-        {z:(p.y+1)*S,draw:()=>person(c,g.player,round(p.x*S+8),round((p.y+1)*S),state.direction||0,state.step||0,t)},
+        {z:(p.y+1)*S,draw:()=>!state.hide && person(c,g.player,round(p.x*S+8),round((p.y+1)*S),state.direction||0,state.step||0,t)},
         {z:ky,draw:()=>cat(c,g.cat,kx,ky,t,state.happy,state.finished)}
       ].sort((a,b)=>a.z-b.z);
       let actor=0;
@@ -717,5 +722,5 @@
     const w=round(art.width*scale), h=round(art.height*scale);
     c.drawImage(art,floor((48-w)/2),floor((36-h)/2),w,h);
   }
-  window.NightArt={scene,preview,cat};
+  window.NightArt={scene,preview,cat,person};
 })();

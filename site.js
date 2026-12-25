@@ -79,16 +79,9 @@
     $('.email').hidden=!s.email;$('#copied').textContent='';
     $('#other').hidden=!s.github;
     if(s.github)blankDocument($('#other'),Study.link(s.github));
-    const cvUrl=Study.link(s.cv);
-    const cvLink=$('[data-cv]');
-    cvLink.href=cvUrl||'#cv';
-    cvLink.onclick=cvUrl ? null : event=>{
-      event.preventDefault();
-      $('#cv').showModal();
-    };
-    $('#request').href=mail()+'?subject='+encodeURIComponent('CV request');
-    $('#request').hidden=!s.email;
-    $('#cv-message').textContent=s.email?'Please email me for a copy of my CV.':'My CV is currently unavailable.';
+    all('[data-cv]').forEach(el=>{
+      blankDocument(el, './CV.pdf');
+    });
     const room=$('#night');
     destroyGame?.();
     destroyGame=NightGame.mount(room,config.game);
